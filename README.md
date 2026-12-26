@@ -4,7 +4,7 @@ A full-stack task management application built with **React, Spring Boot, and My
 
 **Backend Repository:** https://github.com/VicTian1/multi-task-board-backend-portfolio  
 
-> **Demo status:** The live demo is currently unavailable because Aiven retired its free MySQL tier. Screenshots and a drag-and-drop GIF are available below.
+> **Demo status:** The live demo is currently unavailable because Aiven retired its free MySQL tier on December 21, 2026. Screenshots and a drag-and-drop GIF are available in the frontend repository.
 
 ![Multi-Task Board](docs/images/main-board.png)
 
