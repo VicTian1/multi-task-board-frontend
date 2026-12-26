@@ -2,11 +2,9 @@
 
 A full-stack task management application built with **React, Spring Boot, and MySQL**, featuring **JWT-based authentication, user-specific task management, and persistent drag-and-drop ordering**.
 
-**Live Demo:** https://multi-task-board-frontend.vercel.app  
 **Backend Repository:** https://github.com/VicTian1/multi-task-board-backend-portfolio  
-**API Documentation:** https://multi-task-board-backend.onrender.com/swagger-ui/index.html
 
-> **Note:** The backend is hosted on a free-tier service and may take up to about a minute to wake after a period of inactivity.
+> **Demo status:** The live demo is currently unavailable because Aiven retired its free MySQL tier. Screenshots and a drag-and-drop GIF are available below.
 
 ![Multi-Task Board](docs/images/main-board.png)
 
@@ -16,7 +14,7 @@ Multi-Task Board is a full-stack web application for organizing personal tasks a
 
 The application combines a component-based React frontend with a layered Spring Boot REST API and MySQL persistence. It supports authenticated, user-specific task management, persistent drag-and-drop ordering, task search, label and due-date metadata, validation, and centralized error handling.
 
-The application is deployed as a complete production system, with the frontend, backend, and database hosted independently and connected through HTTPS REST APIs.
+The application was deployed with the frontend, backend, and database hosted independently and connected through HTTPS REST APIs.
 
 ## Key Features
 
@@ -58,13 +56,13 @@ This keeps the interactive board responsive while maintaining consistency betwee
 
 ### Production Deployment and Environment Separation
 
-The application separates local development configuration from production infrastructure through environment variables.
+The application used environment variables to separate local development configuration from its deployment setup.
 
-The React frontend uses an environment-specific API base URL, while the Spring Boot backend obtains database credentials, JWT secrets, and CORS origins from its deployment environment rather than hard-coded credentials.
+The React frontend used an environment-specific API base URL. The Spring Boot backend received database credentials, JWT secrets, and CORS origins from its deployment environment rather than hard-coded credentials.
 
 ## Architecture
 
-### System Architecture
+### Original Deployment Architecture
 
 ```mermaid
 flowchart LR
@@ -168,9 +166,7 @@ Spring Security and JWT authentication protect application endpoints before requ
 
 ## API Documentation
 
-Interactive API documentation is available through **Swagger UI**:
-
-**Swagger UI:** https://multi-task-board-backend.onrender.com/swagger-ui/index.html
+Interactive OpenAPI documentation is available through Swagger UI when the backend runs locally.
 
 The REST API includes endpoints for:
 
@@ -306,14 +302,12 @@ The frontend will then communicate with the locally running Spring Boot API.
 
 ## Deployment
 
-The production application is deployed across three cloud services:
+The original deployment used three cloud services:
 
 ```text
 Vercel  →  React frontend
 Render  →  Dockerized Spring Boot backend
 Aiven   →  MySQL database
 ```
+Deployment configuration was supplied through environment variables rather than committed credentials. Spring Security CORS configuration allowed requests from the deployed frontend origin.
 
-Production configuration is supplied through environment variables rather than committed credentials. CORS is configured through Spring Security to allow requests from the deployed frontend origin.
-
-> **Cold-start note:** The backend currently uses a free-tier Render instance. After a period of inactivity, the first request may take up to about a minute while the service wakes. Subsequent requests are normally much faster.
